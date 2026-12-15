@@ -1,0 +1,59 @@
+name: Build macOS APP & Windows EXE
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies and PyInstaller
+        run: |
+          python3 -m pip install --upgrade pip
+          pip3 install ursina openvr pyinstaller
+
+      - name: Build macOS APP (Quest 1/2/3/3S OpenVR Support)
+        run: |
+          pyinstaller --windowed --noconfirm --target-architecture x86_64 --exclude-module panda3d.rocket --collect-all ursina --collect-all panda3d --collect-all openvr --name "SpiderMan No Way Home VR" spiderman_nwh_vr.py
+
+      - name: Upload macOS APP Artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: SpiderMan-NoWayHome-VR-macOS-APP
+          path: dist/SpiderMan No Way Home VR.app
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install ursina openvr pyinstaller
+
+      - name: Build Windows EXE (Quest 1/2/3/3S OpenVR Support)
+        run: |
+          pyinstaller --onefile --windowed --collect-all ursina --collect-all panda3d --collect-all openvr --name "SpiderMan_NoWayHome_VR" spiderman_nwh_vr.py
+
+      - name: Upload Windows EXE Artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: SpiderMan-NoWayHome-VR-Windows-EXE
+          path: dist/SpiderMan_NoWayHome_VR.exe
