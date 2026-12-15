@@ -24,7 +24,7 @@ jobs:
 
       - name: Build macOS APP (Quest 1/2/3/3S OpenVR Support)
         run: |
-          pyinstaller --windowed --noconfirm --target-architecture x86_64 --exclude-module panda3d.rocket --collect-all ursina --collect-all panda3d --collect-all openvr --name "SpiderMan No Way Home VR" spiderman_nwh_vr.py
+          pyinstaller --windowed --noconfirm --target-architecture x86_64 --exclude-module panda3d.rocket --collect-all ursina --collect-all panda3d --hidden-import openvr --name "SpiderMan No Way Home VR" spiderman_nwh_vr.py
 
       - name: Upload macOS APP Artifact
         uses: actions/upload-artifact@v5
@@ -50,7 +50,7 @@ jobs:
 
       - name: Build Windows EXE (Quest 1/2/3/3S OpenVR Support)
         run: |
-          pyinstaller --onefile --windowed --collect-all ursina --collect-all panda3d --collect-all openvr --name "SpiderMan_NoWayHome_VR" spiderman_nwh_vr.py
+          pyinstaller --onefile --windowed --collect-all ursina --collect-all panda3d --hidden-import openvr --name "SpiderMan_NoWayHome_VR" spiderman_nwh_vr.py
 
       - name: Upload Windows EXE Artifact
         uses: actions/upload-artifact@v5
