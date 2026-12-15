@@ -1,0 +1,27 @@
+name: Build Meta Quest APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Android Keystore & Export Quest APK
+        run: |
+          mkdir -p ~/.android build
+          keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          godot --headless --verbose --export-release "Meta Quest APK" build/SpiderMan_NoWayHome_VR.apk
+
+      - name: Upload Meta Quest APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: SpiderMan-NoWayHome-VR-Meta-Quest-APK
+          path: build/SpiderMan_NoWayHome_VR.apk
