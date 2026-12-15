@@ -1,0 +1,26 @@
+name: Build Windows PCVR EXE
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Export Windows PCVR EXE
+        run: |
+          mkdir -p build
+          godot --headless --verbose --export-release "Windows PCVR" build/SpiderMan_NoWayHome_VR_PCVR.exe
+
+      - name: Upload Windows PCVR EXE
+        uses: actions/upload-artifact@v5
+        with:
+          name: SpiderMan-NoWayHome-VR-Windows-PCVR-EXE
+          path: build/SpiderMan_NoWayHome_VR_PCVR.exe
